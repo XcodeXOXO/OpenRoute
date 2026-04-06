@@ -8,11 +8,11 @@
       "solcConfig": {
         "version": "0.8.20",
         "settings": {
-          "evmVersion": "paris",
           "optimizer": {
-            "enabled": false,
+            "enabled": true,
             "runs": 200
           },
+          "evmVersion": "paris",
           "outputSelection": {
             "*": {
               "*": [
@@ -48,11 +48,11 @@
       "solcConfig": {
         "version": "0.8.20",
         "settings": {
-          "evmVersion": "paris",
           "optimizer": {
-            "enabled": false,
+            "enabled": true,
             "runs": 200
           },
+          "evmVersion": "paris",
           "outputSelection": {
             "*": {
               "*": [
@@ -85,17 +85,17 @@
       ]
     },
     "/home/anand/Blockchain-Solution/node_modules/@opengsn/contracts/src/utils/GsnTypes.sol": {
-      "lastModificationDate": 1746084580204,
+      "lastModificationDate": 1746315175113,
       "contentHash": "26e2473c101a91457f92fb54cef40bda",
       "sourceName": "@opengsn/contracts/src/utils/GsnTypes.sol",
       "solcConfig": {
         "version": "0.8.20",
         "settings": {
-          "evmVersion": "paris",
           "optimizer": {
-            "enabled": false,
+            "enabled": true,
             "runs": 200
           },
+          "evmVersion": "paris",
           "outputSelection": {
             "*": {
               "*": [
@@ -129,11 +129,11 @@
       "solcConfig": {
         "version": "0.8.20",
         "settings": {
-          "evmVersion": "paris",
           "optimizer": {
-            "enabled": false,
+            "enabled": true,
             "runs": 200
           },
+          "evmVersion": "paris",
           "outputSelection": {
             "*": {
               "*": [
@@ -168,11 +168,11 @@
       "solcConfig": {
         "version": "0.8.20",
         "settings": {
-          "evmVersion": "paris",
           "optimizer": {
-            "enabled": false,
+            "enabled": true,
             "runs": 200
           },
+          "evmVersion": "paris",
           "outputSelection": {
             "*": {
               "*": [
@@ -200,17 +200,17 @@
       ]
     },
     "/home/anand/Blockchain-Solution/node_modules/@opengsn/contracts/src/utils/GsnEip712Library.sol": {
-      "lastModificationDate": 1746084580204,
+      "lastModificationDate": 1746315174896,
       "contentHash": "d0359e56439407b8f893abcf96d52206",
       "sourceName": "@opengsn/contracts/src/utils/GsnEip712Library.sol",
       "solcConfig": {
         "version": "0.8.20",
         "settings": {
-          "evmVersion": "paris",
           "optimizer": {
-            "enabled": false,
+            "enabled": true,
             "runs": 200
           },
+          "evmVersion": "paris",
           "outputSelection": {
             "*": {
               "*": [
@@ -241,17 +241,17 @@
       ]
     },
     "/home/anand/Blockchain-Solution/node_modules/@opengsn/contracts/src/forwarder/IForwarder.sol": {
-      "lastModificationDate": 1746084580204,
+      "lastModificationDate": 1746315175608,
       "contentHash": "37b6069cd4c577c7e0e67aa6c388b258",
       "sourceName": "@opengsn/contracts/src/forwarder/IForwarder.sol",
       "solcConfig": {
         "version": "0.8.20",
         "settings": {
-          "evmVersion": "paris",
           "optimizer": {
-            "enabled": false,
+            "enabled": true,
             "runs": 200
           },
+          "evmVersion": "paris",
           "outputSelection": {
             "*": {
               "*": [
@@ -277,17 +277,17 @@
       ]
     },
     "/home/anand/Blockchain-Solution/node_modules/@opengsn/contracts/src/interfaces/IPaymaster.sol": {
-      "lastModificationDate": 1746084580204,
+      "lastModificationDate": 1746315175897,
       "contentHash": "2433fba14a7d8c25208537dabca4160b",
       "sourceName": "@opengsn/contracts/src/interfaces/IPaymaster.sol",
       "solcConfig": {
         "version": "0.8.20",
         "settings": {
-          "evmVersion": "paris",
           "optimizer": {
-            "enabled": false,
+            "enabled": true,
             "runs": 200
           },
+          "evmVersion": "paris",
           "outputSelection": {
             "*": {
               "*": [
@@ -321,11 +321,11 @@
       "solcConfig": {
         "version": "0.8.20",
         "settings": {
-          "evmVersion": "paris",
           "optimizer": {
-            "enabled": false,
+            "enabled": true,
             "runs": 200
           },
+          "evmVersion": "paris",
           "outputSelection": {
             "*": {
               "*": [
@@ -359,11 +359,11 @@
       "solcConfig": {
         "version": "0.8.20",
         "settings": {
-          "evmVersion": "paris",
           "optimizer": {
-            "enabled": false,
+            "enabled": true,
             "runs": 200
           },
+          "evmVersion": "paris",
           "outputSelection": {
             "*": {
               "*": [
@@ -395,11 +395,11 @@
       "solcConfig": {
         "version": "0.8.20",
         "settings": {
-          "evmVersion": "paris",
           "optimizer": {
-            "enabled": false,
+            "enabled": true,
             "runs": 200
           },
+          "evmVersion": "paris",
           "outputSelection": {
             "*": {
               "*": [
@@ -425,17 +425,17 @@
       ]
     },
     "/home/anand/Blockchain-Solution/node_modules/@opengsn/contracts/src/interfaces/IRelayRecipient.sol": {
-      "lastModificationDate": 1746084580214,
+      "lastModificationDate": 1746315176619,
       "contentHash": "6ed61fbbd3eab84648d82c99d1541fdf",
       "sourceName": "@opengsn/contracts/src/interfaces/IRelayRecipient.sol",
       "solcConfig": {
         "version": "0.8.20",
         "settings": {
-          "evmVersion": "paris",
           "optimizer": {
-            "enabled": false,
+            "enabled": true,
             "runs": 200
           },
+          "evmVersion": "paris",
           "outputSelection": {
             "*": {
               "*": [
@@ -461,17 +461,17 @@
       ]
     },
     "/home/anand/Blockchain-Solution/node_modules/@opengsn/contracts/src/utils/GsnUtils.sol": {
-      "lastModificationDate": 1746084580204,
+      "lastModificationDate": 1746315175247,
       "contentHash": "6525233a0517a071d388094d3d3de626",
       "sourceName": "@opengsn/contracts/src/utils/GsnUtils.sol",
       "solcConfig": {
         "version": "0.8.20",
         "settings": {
-          "evmVersion": "paris",
           "optimizer": {
-            "enabled": false,
+            "enabled": true,
             "runs": 200
           },
+          "evmVersion": "paris",
           "outputSelection": {
             "*": {
               "*": [
@@ -499,17 +499,17 @@
       ]
     },
     "/home/anand/Blockchain-Solution/node_modules/@opengsn/contracts/src/utils/MinLibBytes.sol": {
-      "lastModificationDate": 1746084580214,
+      "lastModificationDate": 1746315176981,
       "contentHash": "181d8d962f63a4477abfe9cc7929676d",
       "sourceName": "@opengsn/contracts/src/utils/MinLibBytes.sol",
       "solcConfig": {
         "version": "0.8.20",
         "settings": {
-          "evmVersion": "paris",
           "optimizer": {
-            "enabled": false,
+            "enabled": true,
             "runs": 200
           },
+          "evmVersion": "paris",
           "outputSelection": {
             "*": {
               "*": [
@@ -541,11 +541,11 @@
       "solcConfig": {
         "version": "0.8.20",
         "settings": {
-          "evmVersion": "paris",
           "optimizer": {
-            "enabled": false,
+            "enabled": true,
             "runs": 200
           },
+          "evmVersion": "paris",
           "outputSelection": {
             "*": {
               "*": [
@@ -572,57 +572,18 @@
         "ERC2771Context"
       ]
     },
-    "/home/anand/Blockchain-Solution/contracts/RideLedger.sol": {
-      "lastModificationDate": 1745922670890,
-      "contentHash": "545eecbe49ab19ce7eda255878b4a3be",
-      "sourceName": "contracts/RideLedger.sol",
-      "solcConfig": {
-        "version": "0.8.20",
-        "settings": {
-          "evmVersion": "paris",
-          "optimizer": {
-            "enabled": false,
-            "runs": 200
-          },
-          "outputSelection": {
-            "*": {
-              "*": [
-                "abi",
-                "evm.bytecode",
-                "evm.deployedBytecode",
-                "evm.methodIdentifiers",
-                "metadata"
-              ],
-              "": [
-                "ast"
-              ]
-            }
-          }
-        }
-      },
-      "imports": [
-        "@openzeppelin/contracts/metatx/ERC2771Context.sol"
-      ],
-      "versionPragmas": [
-        "^0.8.20"
-      ],
-      "artifacts": [
-        "ExtendedRiderLedger",
-        "RiderLedger"
-      ]
-    },
     "/home/anand/Blockchain-Solution/contracts/MinimalForwarder.sol": {
-      "lastModificationDate": 1746116941633,
-      "contentHash": "6e5aa64743c873969acf994e14f20b6b",
+      "lastModificationDate": 1746540450078,
+      "contentHash": "335aa823bd14d559d205b3c443d5e9e2",
       "sourceName": "contracts/MinimalForwarder.sol",
       "solcConfig": {
         "version": "0.8.20",
         "settings": {
-          "evmVersion": "paris",
           "optimizer": {
-            "enabled": false,
+            "enabled": true,
             "runs": 200
           },
+          "evmVersion": "paris",
           "outputSelection": {
             "*": {
               "*": [
@@ -654,11 +615,11 @@
       "solcConfig": {
         "version": "0.8.20",
         "settings": {
-          "evmVersion": "paris",
           "optimizer": {
-            "enabled": false,
+            "enabled": true,
             "runs": 200
           },
+          "evmVersion": "paris",
           "outputSelection": {
             "*": {
               "*": [
@@ -693,11 +654,11 @@
       "solcConfig": {
         "version": "0.8.20",
         "settings": {
-          "evmVersion": "paris",
           "optimizer": {
-            "enabled": false,
+            "enabled": true,
             "runs": 200
           },
+          "evmVersion": "paris",
           "outputSelection": {
             "*": {
               "*": [
@@ -769,11 +730,11 @@
       "solcConfig": {
         "version": "0.8.20",
         "settings": {
-          "evmVersion": "paris",
           "optimizer": {
-            "enabled": false,
+            "enabled": true,
             "runs": 200
           },
+          "evmVersion": "paris",
           "outputSelection": {
             "*": {
               "*": [
@@ -808,11 +769,11 @@
       "solcConfig": {
         "version": "0.8.20",
         "settings": {
-          "evmVersion": "paris",
           "optimizer": {
-            "enabled": false,
+            "enabled": true,
             "runs": 200
           },
+          "evmVersion": "paris",
           "outputSelection": {
             "*": {
               "*": [
@@ -848,11 +809,11 @@
       "solcConfig": {
         "version": "0.8.20",
         "settings": {
-          "evmVersion": "paris",
           "optimizer": {
-            "enabled": false,
+            "enabled": true,
             "runs": 200
           },
+          "evmVersion": "paris",
           "outputSelection": {
             "*": {
               "*": [
@@ -884,11 +845,11 @@
       "solcConfig": {
         "version": "0.8.20",
         "settings": {
-          "evmVersion": "paris",
           "optimizer": {
-            "enabled": false,
+            "enabled": true,
             "runs": 200
           },
+          "evmVersion": "paris",
           "outputSelection": {
             "*": {
               "*": [
@@ -920,11 +881,11 @@
       "solcConfig": {
         "version": "0.8.20",
         "settings": {
-          "evmVersion": "paris",
           "optimizer": {
-            "enabled": false,
+            "enabled": true,
             "runs": 200
           },
+          "evmVersion": "paris",
           "outputSelection": {
             "*": {
               "*": [
@@ -958,11 +919,11 @@
       "solcConfig": {
         "version": "0.8.20",
         "settings": {
-          "evmVersion": "paris",
           "optimizer": {
-            "enabled": false,
+            "enabled": true,
             "runs": 200
           },
+          "evmVersion": "paris",
           "outputSelection": {
             "*": {
               "*": [
@@ -994,11 +955,11 @@
       "solcConfig": {
         "version": "0.8.20",
         "settings": {
-          "evmVersion": "paris",
           "optimizer": {
-            "enabled": false,
+            "enabled": true,
             "runs": 200
           },
+          "evmVersion": "paris",
           "outputSelection": {
             "*": {
               "*": [
@@ -1021,6 +982,45 @@
       ],
       "artifacts": [
         "StorageSlot"
+      ]
+    },
+    "/home/anand/Blockchain-Solution/contracts/RiderLedger.sol": {
+      "lastModificationDate": 1746539564834,
+      "contentHash": "545eecbe49ab19ce7eda255878b4a3be",
+      "sourceName": "contracts/RiderLedger.sol",
+      "solcConfig": {
+        "version": "0.8.20",
+        "settings": {
+          "optimizer": {
+            "enabled": true,
+            "runs": 200
+          },
+          "evmVersion": "paris",
+          "outputSelection": {
+            "*": {
+              "*": [
+                "abi",
+                "evm.bytecode",
+                "evm.deployedBytecode",
+                "evm.methodIdentifiers",
+                "metadata"
+              ],
+              "": [
+                "ast"
+              ]
+            }
+          }
+        }
+      },
+      "imports": [
+        "@openzeppelin/contracts/metatx/ERC2771Context.sol"
+      ],
+      "versionPragmas": [
+        "^0.8.20"
+      ],
+      "artifacts": [
+        "ExtendedRiderLedger",
+        "RiderLedger"
       ]
     }
   }

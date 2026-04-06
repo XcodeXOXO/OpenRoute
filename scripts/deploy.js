@@ -1,56 +1,122 @@
 // scripts/deploy.js
 require("dotenv").config();
 const hre = require("hardhat");
-const { ethers } = require("hardhat");
+const { ethers } = require("ethers"); // Direct ethers import
 
 async function main() {
-  // 1) Grab your deployer account
-  const [deployer] = await ethers.getSigners();
-  
-  // 2) Fetch its raw balance & format it
-  const rawBal = await ethers.provider.getBalance(deployer.address);
-  const bal = ethers.formatEther(rawBal);
-  console.log("Deploying with:", deployer.address);
-  console.log("Balance:", bal, "ETH");
-  
-  // 3) If formatted balance is zero, abort
-  if (Number(bal) === 0) {
-    throw new Error("❌ Deployer has no funds!");
+  // 1) Validate environment
+  if (!process.env.SEPOLIA_RPC_URL) {
+    throw new Error("❌ SEPOLIA_RPC_URL not set in .env");
   }
-  
-  // 4) Deploy MinimalForwarder
-  const Forwarder = await ethers.getContractFactory("MinimalForwarder");
-  const forwarder = await Forwarder.deploy();
-  await forwarder.deploymentTransaction().wait();
-  console.log("→ Forwarder deployed to:", await forwarder.getAddress());
-  
-  // 5) Deploy RideLedger
-  const Ledger = await ethers.getContractFactory("RideLedger");
-  const ledger = await Ledger.deploy(await forwarder.getAddress(), deployer.address);
-  await ledger.deploymentTransaction().wait();
-  console.log("→ RideLedger deployed to:", await ledger.getAddress());
-  
-  // 6) Deploy OpenFarePaymaster
-  const Paymaster = await ethers.getContractFactory("OpenFarePaymaster");
-  const paymaster = await Paymaster.deploy(
-    process.env.GSN_RELAY_HUB,
-    await forwarder.getAddress(),
-    await ledger.getAddress()
-  );
-  await paymaster.deploymentTransaction().wait();
-  console.log("→ OpenFarePaymaster deployed to:", await paymaster.getAddress());
-  
-  // 7) Summary
-  console.table({
-    Forwarder:  await forwarder.getAddress(),
-    RideLedger: await ledger.getAddress(),
-    Paymaster:  await paymaster.getAddress(),
-  });
+  if (!process.env.PRIVATE_KEY) {
+    throw new Error("❌ PRIVATE_KEY not set in .env");
+  }
+
+  // 2) Create provider and wallet (bypass hardhat-ethers signer issue)
+  console.log("⏳ Initializing provider and wallet...");
+  const provider = new ethers.providers.JsonRpcProvider(process.env.SEPOLIA_RPC_URL);
+  const deployer = new ethers.Wallet(process.env.PRIVATE_KEY, provider);
+  console.log("🚀 Deploying from:", deployer.address);
+  console.log("🌐 Network:", hre.network.name);
+
+  // 3) Check balance and network connectivity
+  const bal = await provider.getBalance(deployer.address);
+  console.log("💰 Balance:   ", ethers.utils.formatEther(bal), "ETH");
+  if (bal.lt(ethers.utils.parseEther("0.01"))) {
+    throw new Error("❌ Not enough ETH to pay gas (need ≥ 0.01)");
+  }
+  console.log("⏳ Checking network connectivity...");
+  try {
+    const blockNumber = await provider.getBlockNumber();
+    console.log("✅ Connected to network, latest block:", blockNumber);
+  } catch (error) {
+    throw new Error(`❌ Failed to connect to network: ${error.message}`);
+  }
+
+  // 4) Configure gas settings
+  const gasSettings = {
+    gasLimit: 3000000,
+  };
+  console.log("⛽ Gas settings:", gasSettings);
+
+  // 5) Deploy MinimalForwarder
+  console.log("⏳ Deploying MinimalForwarder...");
+  const ForwarderFactory = await hre.ethers.getContractFactory("MinimalForwarder", deployer);
+  console.log("✅ Contract factory created for MinimalForwarder");
+  let forwarder;
+  try {
+    forwarder = await ForwarderFactory.deploy(gasSettings);
+    console.log("✅ Deploy transaction initiated for MinimalForwarder");
+  } catch (error) {
+    throw new Error(`❌ MinimalForwarder deploy call failed: ${error.message}`);
+  }
+  console.log("📜 MinimalForwarder tx hash:", forwarder.deployTransaction ? forwarder.deployTransaction.hash : "N/A");
+  try {
+    await Promise.race([
+      forwarder.deployed(),
+      new Promise((_, reject) =>
+        setTimeout(() => reject(new Error("MinimalForwarder deployment timed out")), 180000)
+      ),
+    ]);
+    if (!forwarder.address) {
+      throw new Error("❌ MinimalForwarder deployment failed: address is undefined");
+    }
+  } catch (error) {
+    throw new Error(`❌ MinimalForwarder waitForDeployment failed: ${error.message}`);
+  }
+  console.log("✅ MinimalForwarder @", forwarder.address);
+
+  // 6) Deploy RiderLedger
+  console.log("⏳ Deploying RiderLedger...");
+  const RiderLedgerFactory = await hre.ethers.getContractFactory("RiderLedger", deployer);
+  let riderLedger;
+  try {
+    riderLedger = await RiderLedgerFactory.deploy(forwarder.address, gasSettings);
+  } catch (error) {
+    throw new Error(`❌ RiderLedger deploy call failed: ${error.message}`);
+  }
+  console.log("📜 RiderLedger tx hash:", riderLedger.deployTransaction ? riderLedger.deployTransaction.hash : "N/A");
+  await riderLedger.deployed();
+  console.log("✅ RiderLedger @", riderLedger.address);
+
+  // 7) Deploy ExtendedRiderLedger
+  const backendAddress = process.env.BACKEND_ADDRESS || deployer.address;
+  console.log("⏳ Deploying ExtendedRiderLedger with backend:", backendAddress);
+  const ExtendedRiderLedgerFactory = await hre.ethers.getContractFactory("ExtendedRiderLedger", deployer);
+  let extendedLedger;
+  try {
+    extendedLedger = await ExtendedRiderLedgerFactory.deploy(forwarder.address, backendAddress, gasSettings);
+  } catch (error) {
+    throw new Error(`❌ ExtendedRiderLedger deploy call failed: ${error.message}`);
+  }
+  console.log("📜 ExtendedRiderLedger tx hash:", extendedLedger.deployTransaction ? extendedLedger.deployTransaction.hash : "N/A");
+  await extendedLedger.deployed();
+  console.log("✅ ExtendedRiderLedger @", extendedLedger.address);
+
+  // 8) Deploy RiderLedgerPaymaster
+  const relayHubAddress = process.env.GSN_RELAY_HUB_SEPOLIA;
+  if (!relayHubAddress) {
+    throw new Error("❌ GSN_RELAY_HUB_SEPOLIA not set in .env");
+  }
+  console.log("⏳ Deploying RiderLedgerPaymaster...");
+  const PaymasterFactory = await hre.ethers.getContractFactory("RiderLedgerPaymaster", deployer);
+  let paymaster;
+  try {
+    paymaster = await PaymasterFactory.deploy(
+      relayHubAddress,
+      riderLedger.address,
+      extendedLedger.address,
+      gasSettings
+    );
+  } catch (error) {
+    throw new Error(`❌ RiderLedgerPaymaster deploy call failed: ${error.message}`);
+  }
+  console.log("📜 RiderLedgerPaymaster tx hash:", paymaster.deployTransaction ? paymaster.deployTransaction.hash : "N/A");
+  await paymaster.deployed();
+  console.log("✅ RiderLedgerPaymaster @", paymaster.address);
 }
 
-main()
-  .then(() => process.exit(0))
-  .catch((err) => {
-    console.error("Deployment failed:", err);
-    process.exit(1);
-  });
+main().catch((err) => {
+  console.error(err);
+  process.exit(1);
+});
